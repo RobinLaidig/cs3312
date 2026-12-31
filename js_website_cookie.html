@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <script>
+      function createCookie() {
+        document.cookie = encodeURIComponent("name") + "=" + 
+                          encodeURIComponent("Bob&A lice;") + ";" +
+                          " max-age=3600;" +
+                          " path=/";
+      }
+
+      function readCookie() {
+        let pairs = document.cookie.split(';');
+        for(let i = 0; i < pairs.length; i++) {
+          // Check if the cookie starts with "name="
+          if (pairs[i].startsWith("name=")) {
+            decodedValue = decodeURIComponent(pairs[i].split('=')[1]);
+            alert("Name value: " + decodedValue);
+            return;
+          }
+        }
+        alert("Name cookie not found.");
+      }
+    </script>
+  </head>
+  <body> 
+    <button onclick="createCookie()">Yum!</button>
+    <button onclick="readCookie()">Read!</button>
+  </body>
+</html>
